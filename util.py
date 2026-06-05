@@ -35,6 +35,9 @@ def simplify_type(s):
     Parses a cell type from the hemibrain database and extracts the first few
     letters or returns 'part' if the name starts with '('
     """
+    if not isinstance(s, str):
+        return "unknown"
+    
     if s[0] == '(':
         return 'part'
     elif s == "None":
